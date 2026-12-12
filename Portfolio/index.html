@@ -3,166 +3,270 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css"> 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Portfolio of Deborah Obajuaye — Frontend Developer building responsive, accessible web applications with React.js, Next.js, Tailwind CSS, JavaScript, and REST APIs.">
+    <meta property="og:title" content="Deborah Obajuaye | Frontend Developer Portfolio">
+    <meta property="og:description" content="Frontend Developer specializing in React.js, Next.js, Tailwind CSS, JavaScript, REST APIs, and UI quality assurance.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://deb-tan.vercel.app/">
+    <meta property="og:image" content="./images/heroimg.png">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
     <title>OBADEE PORTFOLIO | DEBORAH</title>
 </head>
 <body>
     <header>
         <nav class="navbar">
-            <div class="logo">DEBORAH</div>
+            <a href="#home" class="logo">DEBORAH</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#services">Skills</a></li>
                 <li><a href="#project">Projects</a></li>
                 <li><a href="#contact">Contact Me</a></li>
             </ul>
-            <div class="menu-toggle" id="menuToggle">&#9776;</div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
         </nav>
     </header>
 
     <!-- Hero -->
-     <section id="home" class="hero">
+    <section id="home" class="hero">
         <div class="hero-content fade-in">
             <h4>Hello!</h4>
             <h1>I am <span>Deborah Obajuaye</span></h1>
             <h3>Frontend Web Developer</h3>
-            <p>I'm a Frontend Web Developer passionate about crafting responsive, user-focused web experiences. I specialize in turning ideas into interactive, accessible, and visually appealing websites using HTML, CSS, and JavaScript. My focus is on clean code, modern design practices, and seamless user interaction.</p>
-            <a href="cv.html" class="btn" target="_blank">View My CV</a>
+            <p>I'm a Frontend Developer passionate about crafting responsive, accessible web applications using React.js, Next.js, JavaScript (ES6+), HTML5, CSS3, and Tailwind CSS. I combine clean UI engineering with REST API integration and meticulous testing to deliver fast, reliable user experiences.</p>
+            <div class="hero-actions">
+                <a href="cv.html" class="btn" target="_blank" rel="noopener noreferrer">View My CV</a>
+                <a href="https://github.com/DebbieOba" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
         </div>
         <div class="hero-img fade-in">
-            <img src="./images/heroimg.png" alt="Profile">
+            <picture>
+                <source srcset="./images/heroimg.webp" type="image/webp">
+                <img src="./images/heroimg.png" alt="Deborah Obajuaye profile photo" decoding="async">
+            </picture>
         </div>
-     </section>
+    </section>
 
-     <!-- Skills Section -->
-      <section class="services" id="services">
-    <div class="container">
-      <h2 class="section-title fade-in">My <span>Skills</span></h2>
-      <div class="services-grid">
-        <div class="service-card fade-in">
-          <i class="fab fa-html5"></i>
-          <h3>HTML Development</h3>
-          <p>I build clean, well-structured, and semantic HTML layouts that form the backbone of every web project I develop. From crafting accessible web pages to organizing content for SEO optimization, I ensure that every tag serves both function and purpose.</p>
+    <!-- Skills Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title fade-in">My <span>Skills</span></h2>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="skill-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Frontend Core</h3>
+                    <p>Building semantic, accessible layouts and responsive interfaces with HTML5, CSS3, and Tailwind CSS using Flexbox, Grid, and modern design systems.</p>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="skill-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                    </div>
+                    <h3>React, Next.js &amp; JS</h3>
+                    <p>Developing modular, interactive web applications with JavaScript (ES6+), React.js, and Next.js—turning Figma designs into fast, production-ready interfaces.</p>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="skill-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    </div>
+                    <h3>APIs &amp; Developer Tools</h3>
+                    <p>Integrating dynamic data with REST APIs, Axios, Fetch API, and JSON while collaborating cleanly through Git, GitHub, VS Code, Figma, and Postman.</p>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="skill-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <polyline points="9 12 11 14 15 10"></polyline>
+                        </svg>
+                    </div>
+                    <h3>QA, Annotation &amp; Web3</h3>
+                    <p>Applying strict guideline adherence, UI debugging, and quality assurance—plus foundational Web3 wallet integration and smart contract interaction with Ethers.js.</p>
+                </div>
+            </div>
         </div>
-        <div class="service-card fade-in">
-          <i class="fab fa-css3-alt"></i>
-          <h3>CSS Styling</h3>
-          <p>With CSS, I transform ideas into visually appealing designs. I specialize in responsive layouts, modern animations, and user-friendly interfaces using Flexbox, Grid, and preprocessors like SCSS. My goal is to make every project not just functional, but also beautiful and consistent across devices.</p>
+    </section>
+
+    <!-- Projects -->
+    <section class="project" id="project">
+        <h2>My <span>Projects</span></h2>
+        <div class="project-grid">
+
+            <article class="card">
+                <a href="https://spontaneous-palmier-e9e00f.netlify.app" target="_blank" rel="noopener noreferrer" class="card-thumb">
+                    <picture>
+                        <source srcset="./images/makeup-ecommerce.webp" type="image/webp">
+                        <img src="./images/makeup ecommerce.png" alt="GlowBeauty makeup e-commerce website preview" loading="lazy" decoding="async">
+                    </picture>
+                </a>
+                <div class="card-info">
+                    <h3>GlowBeauty Store</h3>
+                    <p>Makeup e-commerce storefront featuring product browsing, clean visual hierarchy, and responsive shopping layout.</p>
+                    <div class="card-tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <a href="https://spontaneous-palmier-e9e00f.netlify.app" target="_blank" rel="noopener noreferrer" class="card-link">Live Demo &rarr;</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <a href="https://chimerical-alfajores-80a7a0.netlify.app" target="_blank" rel="noopener noreferrer" class="card-thumb">
+                    <picture>
+                        <source srcset="./images/fashion-ecommerce.webp" type="image/webp">
+                        <img src="./images/fashion ecommerce.png" alt="Fashion e-commerce website preview" loading="lazy" decoding="async">
+                    </picture>
+                </a>
+                <div class="card-info">
+                    <h3>Fashion Ecommerce</h3>
+                    <p>Modern fashion retail web experience with curated collections, responsive grids, and product showcase sections.</p>
+                    <div class="card-tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <a href="https://chimerical-alfajores-80a7a0.netlify.app" target="_blank" rel="noopener noreferrer" class="card-link">Live Demo &rarr;</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <a href="https://voluble-arithmetic-720e35.netlify.app" target="_blank" rel="noopener noreferrer" class="card-thumb">
+                    <picture>
+                        <source srcset="./images/image-slider.webp" type="image/webp">
+                        <img src="./images/image slider.png" alt="Interactive image slider project preview" loading="lazy" decoding="async">
+                    </picture>
+                </a>
+                <div class="card-info">
+                    <h3>Image Slider</h3>
+                    <p>Interactive carousel component with smooth slide transitions, navigation controls, and responsive framing.</p>
+                    <div class="card-tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <a href="https://voluble-arithmetic-720e35.netlify.app" target="_blank" rel="noopener noreferrer" class="card-link">Live Demo &rarr;</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <a href="https://folybimeng.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-thumb">
+                    <picture>
+                        <source srcset="./images/folybim.webp" type="image/webp">
+                        <img src="./images/Folybim.png" alt="Folybim Engineering corporate website preview" loading="lazy" decoding="async">
+                    </picture>
+                </a>
+                <div class="card-info">
+                    <h3>Folybim Engineering</h3>
+                    <p>Corporate engineering and power services website built with clear service sections, project highlights, and contact flow.</p>
+                    <div class="card-tags">
+                        <span>React</span>
+                        <span>Next.js</span>
+                        <span>Tailwind CSS</span>
+                    </div>
+                    <a href="https://folybimeng.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Live Demo &rarr;</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <a href="https://majestic-biscotti-c765b8.netlify.app" target="_blank" rel="noopener noreferrer" class="card-thumb">
+                    <picture>
+                        <source srcset="./images/menu-board.webp" type="image/webp">
+                        <img src="./images/Menu Board.png" alt="Digital menu board website preview" loading="lazy" decoding="async">
+                    </picture>
+                </a>
+                <div class="card-info">
+                    <h3>Menu Board</h3>
+                    <p>Digital restaurant menu interface designed for scannable categories, pricing clarity, and responsive viewing.</p>
+                    <div class="card-tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <a href="https://majestic-biscotti-c765b8.netlify.app" target="_blank" rel="noopener noreferrer" class="card-link">Live Demo &rarr;</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <a href="https://unibookshop-app.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-thumb">
+                    <picture>
+                        <source srcset="./images/bookdeck-website.webp" type="image/webp">
+                        <img src="./images/BOOKDECK Website.png" alt="BOOKDECK web application preview" loading="lazy" decoding="async">
+                    </picture>
+                </a>
+                <div class="card-info">
+                    <h3>BOOKDECK</h3>
+                    <p>University bookshop web application for browsing academic titles with a clean, responsive catalog interface.</p>
+                    <div class="card-tags">
+                        <span>React</span>
+                        <span>Next.js</span>
+                        <span>Tailwind CSS</span>
+                    </div>
+                    <a href="https://unibookshop-app.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Live Demo &rarr;</a>
+                </div>
+            </article>
+
         </div>
-        <div class="service-card fade-in">
-          <i class="fab fa-js-square"></i>
-          <h3>JavaScript Development</h3>
-          <p>I use JavaScript to bring interactivity and logic to the frontend. From building dynamic UI components to integrating APIs and enhancing user experience, I write efficient, modular, and readable code that makes websites come alive.</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="fade-in"><span>Contact</span> Me</h2>
+        <p class="contact-sub fade-in">
+            Feel free to reach out through the contact details listed below. <br>
+            I'm available for collaboration and freelance projects.
+        </p>
+
+        <div class="contact-card fade-in">
+            <a href="tel:+2348117263084" class="contact-item">
+                <img src="./images/phone.png" alt="Phone Icon" class="contact-icon">
+                <span>(+234)-811-726-3084</span>
+            </a>
+
+            <hr>
+
+            <a href="mailto:obajuayedebbie22@gmail.com" class="contact-item">
+                <img src="./images/email.png" alt="Email Icon" class="contact-icon">
+                <span>obajuayedebbie22@gmail.com</span>
+            </a>
+
+            <hr>
+
+            <a href="https://github.com/DebbieOba" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <svg class="contact-icon contact-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                </svg>
+                <span>github.com/DebbieOba</span>
+            </a>
+
+            <hr>
+
+            <div class="contact-item">
+                <img src="./images/location.png" alt="Location Icon" class="contact-icon">
+                <span>Santos Layout, Lagos, Nigeria</span>
+            </div>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Projects -->
-  <section class="project" id="project">
-    <h2>My <span>Projects</span></h2>
-    <div class="project-grid">
-
-      <div class="card">
-        <a href="https://spontaneous-palmier-e9e00f.netlify.app" target="_blank">
-          <img src="./images/makeup ecommerce.png" alt="Project 1">
-        </a>
-        <div class="card-info">
-          <h3>Project One</h3>
-          <p>Makeup Ecommerce</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <a href="https://chimerical-alfajores-80a7a0.netlify.app" target="_blank">
-          <img src="./images/fashion ecommerce.png" alt="Project 2">
-        </a>
-        <div class="card-info">
-          <h3>Project Two</h3>
-          <p>Fashion Ecommerce</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <a href="https://voluble-arithmetic-720e35.netlify.app" target="_blank">
-          <img src="./images/image slider.png" alt="Project 3">
-        </a>
-        <div class="card-info">
-          <h3>Project Three</h3>
-          <p>Image Slider</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <a href="https://folybimeng.vercel.app/" target="_blank">
-          <img src="./images/Folybim.png" alt="Project 4">
-        </a>
-        <div class="card-info">
-          <h3>Project Four</h3>
-          <p>Engineering Website</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <a href="https://majestic-biscotti-c765b8.netlify.app" target="_blank">
-          <img src="./images//Menu Board.png" alt="Project 5">
-        </a>
-        <div class="card-info">
-          <h3>Project Five</h3>
-          <p>Menu Board</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <a href="https://unibookshop-app.vercel.app/" target="_blank">
-          <img src="./images/BOOKDECK Website.png" alt="Project 6">
-        </a>
-        <div class="card-info">
-          <h3>Project Six</h3>
-          <p>BOOKDECK</p>
-        </div>
-      </div>
-
-
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-<section class="contact" id="contact">
-  <h2 class="fade-in"><span>Contact</span> Me</h2>
-  <p class="contact-sub fade-in">
-    Feel free to reach out through the contact details listed below. <br>
-    I'm available for collaboration and freelance projects.
-  </p>
-
-  <div class="contact-card fade-in">
-    <div class="contact-item">
-      <img src="./images/phone.png" alt="Phone Icon" class="contact-icon">
-      <span>(+234)-811-726-3084</span>
-    </div>
-
-    <hr>
-
-    <div class="contact-item">
-      <img src="./images/email.png" alt="Email Icon" class="contact-icon">
-      <span>obajuayedebbie22@gmail.com</span>
-    </div>
-
-    <hr>
-
-    <div class="contact-item">
-      <img src="./images/location.png" alt="Location Icon" class="contact-icon">
-      <span>Santos Layout, Lagos, Nigeria</span>
-    </div>
-  </div>
-</section>
-
-  <footer>
-    <p>© 2025 OBADEE. All rights reserved.</p>
-  </footer>
+    <footer>
+        <p>&copy; 2026 OBADEE. All rights reserved.</p>
+    </footer>
 
     <script src="script.js"></script>
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </body>
 </html>

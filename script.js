@@ -1,15 +1,24 @@
 // Collapsible Menu
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
+const navAnchors = document.querySelectorAll('.nav-links a');
 
 menuToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('active');
+  const isOpen = navLinks.classList.toggle('active');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
 });
 
-// Scroll Animation
-const fadeEls = document.querySelectorAll('.fade-in');
+navAnchors.forEach(anchor => {
+  anchor.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  });
+});
 
-// Function to reveal elements when visible in viewport
+// Scroll Animation & Active Nav Highlight
+const fadeEls = document.querySelectorAll('.fade-in');
+const sections = document.querySelectorAll('section[id]');
+
 function revealVisibleElements() {
   fadeEls.forEach(el => {
     const rect = el.getBoundingClientRect();
@@ -19,15 +28,28 @@ function revealVisibleElements() {
   });
 }
 
-// Run once on page load (so hero or top sections appear immediately)
-window.addEventListener('load', revealVisibleElements);
-
-// Also run on scroll (for elements that appear later)
-window.addEventListener('scroll', revealVisibleElements);
-
-// Optional project link tracking
-document.querySelectorAll('.card a').forEach(link => {
-  link.addEventListener('click', () => {
-    console.log('Opening project:', link.href);
+function updateActiveNav() {
+  const scrollPos = window.scrollY + 140;
+  sections.forEach(section => {
+    const top = section.offsetTop;
+    const height = section.offsetHeight;
+    const id = section.getAttribute('id');
+    const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+    if (link) {
+      if (scrollPos >= top && scrollPos < top + height) {
+        navAnchors.forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+      }
+    }
   });
+}
+
+window.addEventListener('load', () => {
+  revealVisibleElements();
+  updateActiveNav();
+});
+
+window.addEventListener('scroll', () => {
+  revealVisibleElements();
+  updateActiveNav();
 });

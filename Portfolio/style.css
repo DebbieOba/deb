@@ -11,7 +11,7 @@ html {
 }
 
 body {
-  background: linear-gradient(135deg, #4EF0B7, #4A6CF7);
+  background: #000;
   color: #fff;
   overflow-x: hidden;
   width: 100%;
@@ -40,6 +40,7 @@ header {
   font-size: clamp(18px, 5vw, 24px);
   font-weight: 700;
   color: #fff;
+  text-decoration: none;
 }
 
 .nav-links {
@@ -62,10 +63,13 @@ header {
 
 .menu-toggle {
   display: none;
+  background: transparent;
+  border: none;
   font-size: 28px;
   color: #fff;
   cursor: pointer;
   z-index: 1001;
+  line-height: 1;
 }
 
 /* Hero Section */
@@ -113,10 +117,17 @@ header {
   line-height: 1.6;
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
 .btn {
   background: #ff4500;
   color: #fff;
-  border: none;
+  border: 2px solid #ff4500;
   padding: 12px 30px;
   border-radius: 25px;
   cursor: pointer;
@@ -124,11 +135,24 @@ header {
   text-decoration: none;
   display: inline-block;
   font-size: clamp(14px, 2.5vw, 16px);
+  font-weight: 500;
 }
 
 .btn:hover {
   background: #ff652f;
+  border-color: #ff652f;
   transform: scale(1.05);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #ff4500;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 69, 0, 0.15);
+  border-color: #ff652f;
 }
 
 .hero-img {
@@ -189,11 +213,20 @@ header {
   position: relative;
 }
 
-.service-card i {
+.service-card i,
+.service-card .skill-icon {
   font-size: clamp(2rem, 5vw, 2.5rem);
   color: #ff4500;
   margin-bottom: 15px;
   transition: color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skill-icon svg {
+  width: 42px;
+  height: 42px;
 }
 
 .service-card h3 {
@@ -234,7 +267,8 @@ header {
   box-shadow: 0 0 25px rgba(255, 69, 0, 0.6);
 }
 
-.service-card:hover i {
+.service-card:hover i,
+.service-card:hover .skill-icon {
   color: #fff;
 }
 
@@ -276,6 +310,13 @@ header {
   box-shadow: 0 0 10px rgba(255, 69, 0, 0.3);
   border: 1px solid rgba(255, 69, 0, 0.2);
   position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-thumb {
+  display: block;
+  overflow: hidden;
 }
 
 /* Card Hover Glow */
@@ -302,22 +343,57 @@ header {
 
 /* Card Content */
 .card-info {
-  padding: 1.2rem 1rem;
+  padding: 1.2rem 1.1rem 1.3rem;
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .card-info h3 {
   font-size: clamp(1rem, 3vw, 1.2rem);
   font-weight: 600;
   color: #fff;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
   transition: color 0.3s ease;
 }
 
 .card-info p {
   color: #bbb;
   font-size: clamp(0.85rem, 2vw, 0.9rem);
-  line-height: 1.6;
+  line-height: 1.55;
+  margin-bottom: 0.9rem;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  margin-bottom: 0.85rem;
+}
+
+.card-tags span {
+  font-size: 0.72rem;
+  color: #ff9966;
+  background: rgba(255, 69, 0, 0.12);
+  border: 1px solid rgba(255, 69, 0, 0.3);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.card-link {
+  color: #ff4500;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  align-self: flex-start;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.card-link:hover {
+  color: #ff9966;
+  transform: translateX(3px);
 }
 
 /* Glow hover on title */
@@ -401,9 +477,19 @@ header {
   gap: 0.8rem;
   margin: 1rem 0;
   color: #fff;
+  text-decoration: none;
   text-align: left;
   flex-wrap: wrap;
   font-size: clamp(0.85rem, 2vw, 1rem);
+  transition: color 0.25s ease;
+}
+
+a.contact-item:hover {
+  color: #ff9966;
+}
+
+.contact-svg {
+  color: #ff4500;
 }
 
 .contact-icon {
@@ -507,6 +593,10 @@ footer {
 
   .hero-content {
     max-width: 100%;
+  }
+
+  .hero-actions {
+    justify-content: center;
   }
 
   .hero-img img {
